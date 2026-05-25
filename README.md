@@ -70,14 +70,25 @@ Copy-Item -Recurse $env:TEMP\cwp\skills\wordpress-plugin-development `
 
 Upload `skills/wordpress-plugin-development/SKILL.md` + the `references/` folder via **Settings → Skills → Upload custom skill**.
 
-### Once merged upstream
+### Once approved in the Claude community marketplace
 
-After [anthropics/skills #1198](https://github.com/anthropics/skills/pull/1198) merges, you'll also be able to install via Anthropic's official marketplace:
+This plugin has been submitted to Anthropic's community marketplace (see [submission status](#submission-status) below). After approval, it'll be installable as:
 
 ```
-/plugin marketplace add anthropics/skills
-/plugin install wordpress-plugin-development@anthropic-agent-skills
+/plugin marketplace add anthropics/claude-plugins-community
+/plugin install wordpress-plugin-development@claude-community
 ```
+
+We're also tracking a parallel submission to the Anthropic example-skills repo at [anthropics/skills #1198](https://github.com/anthropics/skills/pull/1198) — separate curation track.
+
+## Submission status
+
+| Marketplace | Status | Install command (when live) |
+|---|---|---|
+| AtlasAiDev (this repo) | ✅ Live | `/plugin marketplace add atlasaidev/claude-wordpress-skill` |
+| `claude-plugins-community` | 🕒 Submitted, awaiting review | `/plugin install wordpress-plugin-development@claude-community` |
+| `anthropics/skills` (example-skills) | 🕒 PR #1198 open | `/plugin marketplace add anthropics/skills` |
+| `claude-plugins-official` | — | Anthropic-curated, no application path |
 
 ## Repository structure
 

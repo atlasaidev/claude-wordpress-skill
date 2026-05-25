@@ -1,0 +1,24 @@
+{
+  "name": "wordpress-plugin-development",
+  "description": "Build WordPress plugins correctly and pass wp.org Plugin Directory review on the first try. Distills the full Plugin Developer Handbook (security, hooks, REST, shortcodes, CPTs, settings/meta, privacy, cron, JS/i18n) and the wp.org guidelines that cause closures (trialware, telemetry without opt-in, remote-loaded assets, missing minified-file source, vendored library collisions).",
+  "version": "1.0.0",
+  "author": {
+    "name": "AtlasAiDev",
+    "email": "atlasaidev@gmail.com",
+    "url": "https://atlasaidev.com"
+  },
+  "homepage": "https://github.com/atlasaidev/claude-wordpress-skill",
+  "repository": "https://github.com/atlasaidev/claude-wordpress-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wordpress",
+    "wordpress-plugin",
+    "wordpress-plugin-development",
+    "wp-org",
+    "plugin-review",
+    "plugin-handbook",
+    "php",
+    "freemius",
+    "plugin-check"
+  ]
+}
