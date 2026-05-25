@@ -35,51 +35,72 @@ Explicitly skips WordPress themes (different review track), standalone PHP outsi
 
 ## Install
 
-### Claude Code (CLI)
+### Claude Code — via AtlasAiDev marketplace (recommended)
 
-Drop the skill into your user-level skills folder:
+Inside Claude Code, run:
+
+```
+/plugin marketplace add atlasaidev/claude-wordpress-skill
+/plugin install wordpress-plugin-development@atlasaidev
+```
+
+That's it — the skill is registered and Claude will load it whenever you work on a WordPress plugin. Verify with `/plugin` or `/skills`.
+
+To update later: `/plugin marketplace update atlasaidev`.
+
+### Claude Code — manual install
+
+If you'd rather not use the marketplace, copy the skill folder into your user-level skills directory:
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/atlasaidev/claude-wordpress-skill.git \
+git clone https://github.com/atlasaidev/claude-wordpress-skill.git /tmp/cwp
+cp -r /tmp/cwp/skills/wordpress-plugin-development \
   ~/.claude/skills/wordpress-plugin-development
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/atlasaidev/claude-wordpress-skill.git `
+git clone https://github.com/atlasaidev/claude-wordpress-skill.git $env:TEMP\cwp
+Copy-Item -Recurse $env:TEMP\cwp\skills\wordpress-plugin-development `
   "$env:USERPROFILE\.claude\skills\wordpress-plugin-development"
 ```
 
-The skill is then auto-discovered by Claude Code. Verify with `/skills` inside Claude Code.
-
 ### Claude.ai (paid plans)
 
-Upload `SKILL.md` + the `references/` folder via **Settings → Skills → Upload custom skill**.
+Upload `skills/wordpress-plugin-development/SKILL.md` + the `references/` folder via **Settings → Skills → Upload custom skill**.
 
 ### Once merged upstream
 
-After [anthropics/skills #1198](https://github.com/anthropics/skills/pull/1198) merges, you'll also be able to install via the official marketplace:
+After [anthropics/skills #1198](https://github.com/anthropics/skills/pull/1198) merges, you'll also be able to install via Anthropic's official marketplace:
 
-```bash
-/plugin install wordpress-plugin-development@anthropic-skills
+```
+/plugin marketplace add anthropics/skills
+/plugin install wordpress-plugin-development@anthropic-agent-skills
 ```
 
-## Structure
+## Repository structure
 
-| File | Purpose |
-|---|---|
-| `SKILL.md` | 80/20 quick-reference, triage workflow, reference index |
-| `references/guidelines.md` | All 19 wp.org guidelines + Guideline 4 deep dive |
-| `references/i18n-and-escaping.md` | Text domains, gettext rules, escape functions, XSS vectors |
-| `references/hooks-paths-uploads-rest.md` | Actions/filters, paths, uploads, REST `permission_callback` |
-| `references/plugin-check-and-prefixing.md` | Plugin Check + Strauss/Mozart/PHP-Scoper recipes |
-| `references/handbook-plugin-basics.md` | Header, lifecycle, paths, best practices |
-| `references/handbook-security.md` | Capabilities, validation, sanitizing, escaping, nonces |
-| `references/handbook-hooks-menus-shortcodes.md` | Actions vs filters, admin menus, shortcodes |
-| `references/handbook-settings-data.md` | Options API, Settings API, meta, CPTs, taxonomies |
-| `references/handbook-privacy-users-http-cron.md` | Privacy/GDPR, roles, HTTP API, WP-Cron |
-| `references/handbook-js-i18n-tools-directory.md` | Enqueuing, jQuery, Ajax, i18n, readme/SVN |
+```
+claude-wordpress-skill/
+├── .claude-plugin/
+│   └── marketplace.json                    # Claude Code marketplace manifest
+└── skills/
+    └── wordpress-plugin-development/
+        ├── SKILL.md                        # 80/20 quick-reference + triage workflow
+        ├── LICENSE.txt                     # Apache-2.0
+        └── references/
+            ├── guidelines.md               # All 19 wp.org guidelines + Guideline 4 deep dive
+            ├── i18n-and-escaping.md        # Text domains, gettext, escape functions, XSS vectors
+            ├── hooks-paths-uploads-rest.md # Actions/filters, paths, uploads, REST permission_callback
+            ├── plugin-check-and-prefixing.md # Plugin Check + Strauss/Mozart/PHP-Scoper recipes
+            ├── handbook-plugin-basics.md   # Header, lifecycle, paths, best practices
+            ├── handbook-security.md        # Capabilities, validation, sanitizing, escaping, nonces
+            ├── handbook-hooks-menus-shortcodes.md # Actions vs filters, admin menus, shortcodes
+            ├── handbook-settings-data.md   # Options API, Settings API, meta, CPTs, taxonomies
+            ├── handbook-privacy-users-http-cron.md # Privacy/GDPR, roles, HTTP API, WP-Cron
+            └── handbook-js-i18n-tools-directory.md # Enqueuing, jQuery, Ajax, i18n, readme/SVN
+```
 
 ## Maintainer
 

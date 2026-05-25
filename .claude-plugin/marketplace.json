@@ -1,0 +1,23 @@
+{
+  "name": "atlasaidev",
+  "owner": {
+    "name": "AtlasAiDev",
+    "email": "atlasaidev@gmail.com",
+    "url": "https://atlasaidev.com"
+  },
+  "metadata": {
+    "description": "Claude Code skills and tools from AtlasAiDev for WordPress plugin developers.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wordpress-plugin-development",
+      "description": "Build WordPress plugins correctly and pass wp.org Plugin Directory review on the first try. Distills the full Plugin Developer Handbook (security, hooks, REST, shortcodes, CPTs, settings/meta, privacy, cron, JS/i18n) and the wp.org guidelines that cause closures (trialware, telemetry, CDN assets, missing minified-file source, vendored library collisions).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/wordpress-plugin-development"
+      ]
+    }
+  ]
+}
